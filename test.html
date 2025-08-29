@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เครื่องคำนวณกำไรเสื้อวินเทจ</title>
+    <!-- Inter Font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header-section">
+            <h2 class="mb-4" id="productCostSectionHeading">เครื่องคำนวณกำไรเสื้อวินเทจ <i class="fas fa-tshirt"></i></h2>
+            <button id="toggleDarkMode" class="btn btn-link">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+
+        <div class="card p-4 mb-4" id="productCostCard">
+            <div class="card-body">
+                <h4 class="card-title mb-4">ข้อมูลต้นทุนสินค้าและผลลัพธ์</h4>
+                
+                <!-- ID ของผู้ใช้งาน -->
+                <p class="text-muted text-center mb-3">ID ของคุณ: <span id="user-id" class="font-bold text-gray-700"></span></p>
+
+                <!-- Image Upload - Moved to top -->
+                <div class="mb-3">
+                    <label for="productImage" class="form-label">รูปภาพสินค้า</label>
+                    <input type="file" class="form-control rounded" id="productImage" accept="image/*">
+                    <div id="imagePreview" class="mt-2 text-center" style="display: none;">
+                        <img src="#" alt="Image Preview" class="img-thumbnail" style="max-width: 150px; max-height: 150px; object-fit: cover; border-radius: 8px;">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="productName" class="form-label">ชื่อสินค้า (เช่น เสื้อยืดวง)</label>
+                    <input type="text" class="form-control rounded" id="productName" placeholder="กรอกชื่อสินค้า" list="productNamesHistoryList" required>
+                    <!-- New datalist for autocomplete -->
+                    <datalist id="productNamesHistoryList"></datalist>
+                </div>
+
+                <div class="mb-3">
+                    <label for="costPrice" class="form-label">ต้นทุนสินค้า (บาท)</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-money-bill"></i></span>
+                        <input type="number" class="form-control" id="costPrice" placeholder="0.00" value="" min="0">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="shippingCost" class="form-label">ค่าขนส่ง (บาท)</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-truck"></i></span>
+                        <input type="number" class="form-control" id="shippingCost" placeholder="0.00" value="250" min="0"> <!-- Default to 250 -->
+                    </div>
+                </div>
+
+                <!-- Product Status Select -->
+                <div class="mb-3">
+                    <label for="productStatus" class="form-label">สถานะสินค้า</label>
+                    <select class="form-select rounded" id="productStatus">
+                        <option value="in_stock">อยู่ในคลัง</option>
+                        <option value="shipping">กำลังจัดส่ง</option>
+                        <option value="sold">ขายแล้ว</option>
+                    </select>
+                </div>
+
+                <!-- Product Source Select -->
+                <div class="mb-3">
+                    <label for="productSource" class="form-label">แหล่งที่มา</label>
+                    <select class="form-select rounded" id="productSource">
+                        <option value="">เลือกแหล่งที่มา</option>
+                        <option value="Ebay">Ebay</option>
+                        <option value="Depop">Depop</option>
+                        <option value="Whatnot">Whatnot</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Other">อื่นๆ</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="actualSellingPrice" class="form-label">ราคาขายจริง (บาท) <small class="text-muted">(กรอกหลังการประมูล)</small></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-hand-holding-usd"></i></span>
+                        <input type="number" class="form-control" id="actualSellingPrice" placeholder="0.00" value="" min="0">
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <button type="button" class="btn btn-primary me-md-2" onclick="calculateProfit()">
+                        <i class="fas fa-calculator"></i> คำนวณ
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                        <i class="fas fa-redo"></i> ล้างข้อมูล
+                    </button>
+                </div>
+
+                <!-- Moved Result Output Section Here -->
+                <hr class="mt-4 mb-4">
+                <h4 class="card-title mb-4">ผลลัพธ์การคำนวณ</h4>
+                <div id="resultOutput" class="result-box">
+                    <p class="mb-1"><strong>ต้นทุนรวม:</strong> <span id="totalCostOutput">0.00 ฿</span></p>
+                    <p class="mb-1"><strong>ราคาขายจริง:</strong> <span id="sellingPriceOutput">0.00 ฿</span></p>
+                    <p class="mb-0"><strong>กำไรสุทธิ:</strong> <span id="netProfitOutput">0.00 ฿</span></p>
+                </div>
+
+                <div class="d-grid mt-3">
+                    <button type="button" class="btn btn-info" onclick="saveProduct()">
+                        <i class="fas fa-save"></i> บันทึก/อัปเดตสินค้า
+                    </button>
+                </div>
+                <div id="errorMessage" class="text-danger mt-2 text-center" style="display: none;"></div>
+            </div>
+        </div>
+        <!-- End of combined card -->
+
+        <div class="card p-4">
+            <div class="card-body">
+                <h4 class="card-title mb-4">รายการสินค้าที่บันทึกไว้ <span id="productCount" class="badge badge-info">0</span></h4>
+
+                <!-- Status Filter Buttons -->
+                <div class="d-flex flex-wrap justify-content-center mb-3">
+                    <button type="button" class="btn btn-outline-secondary btn-status-filter active" data-status-filter="all">ทั้งหมด</button>
+                    <button type="button" class="btn btn-outline-secondary btn-status-filter" data-status-filter="in_stock">อยู่ในคลัง</button>
+                    <button type="button" class="btn btn-outline-secondary btn-status-filter" data-status-filter="shipping">กำลังจัดส่ง</button>
+                    <button type="button" class="btn btn-outline-secondary btn-status-filter" data-status-filter="sold">ขายแล้ว</button>
+                </div>
+
+                <!-- Advanced Search and Sort Controls -->
+                <div class="d-flex flex-column flex-md-row gap-2 mb-3">
+                    <div class="input-group flex-grow-1">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                        <input type="text" class="form-control rounded" id="searchProduct" placeholder="ค้นหาชื่อเสื้อ...">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-group-text rounded-start" for="sortBySelect">จัดเรียง</label>
+                        <select class="form-select rounded-end" id="sortBySelect">
+                            <option value="date-desc">ใหม่สุด (วันที่)</option>
+                            <option value="date-asc">เก่าสุด (วันที่)</option>
+                            <option value="profit-desc">กำไรสูงสุด</option>
+                            <option value="profit-asc">กำไรต่ำสุด</option>
+                            <option value="price-desc">ราคาขายสูงสุด</option>
+                            <option value="price-asc">ราคาขายต่ำสุด</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="productList">
+                    <!-- Products will be loaded here -->
+                    <p class="text-muted text-center" id="noProductsMessage">ยังไม่มีสินค้าที่บันทึกไว้</p>
+                </div>
+
+                <!-- Total Overall Profit -->
+                <div id="totalOverallProfit" class="mt-4">
+                    กำไรสุทธิรวมทั้งหมด: <span id="totalProfitValue">0.00 ฿</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Card for Monthly Profit Summary -->
+        <div class="card p-4 mt-4">
+            <div class="card-body">
+                <h4 class="card-title mb-4">สรุปกำไรรายเดือน</h4>
+                <div id="monthlyProfitSummary">
+                    <p class="text-muted text-center">ยังไม่มีกำไรบันทึกในเดือนใดๆ</p>
+                </div>
+            </div>
+        </div>
+        <!-- End New Card for Monthly Profit Summary -->
+
+    </div>
+
+    <!-- Image Modal Structure -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header d-flex justify-content-end border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <img id="enlargedImage" src="#" class="img-fluid" alt="Enlarged Product Image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script type="module">
+        // Import libraries ที่จำเป็นจาก Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, doc, deleteDoc, updateDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+        // Global variables ที่ Canvas ให้มาสำหรับ Firebase
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        // ตัวแปรสำหรับ Firebase
+        let app, db, auth, storage, userId, userShirtsCollection;
+        
+        // DOM Elements
+        const productNameInput = document.getElementById('productName');
+        const costPriceInput = document.getElementById('costPrice');
+        const shippingCostInput = document.getElementById('shippingCost');
+        const actualSellingPriceInput = document.getElementById('actualSellingPrice');
+        const productImageInput = document.getElementById('productImage');
+        const imagePreviewDiv = document.getElementById('imagePreview');
+        const imagePreviewImg = imagePreviewDiv.querySelector('img');
+        const productStatusSelect = document.getElementById('productStatus');
+        const productSourceSelect = document.getElementById('productSource');
+        const productNameDatalist = document.getElementById('productNamesHistoryList');
+
+        const totalCostOutput = document.getElementById('totalCostOutput');
+        const sellingPriceOutput = document.getElementById('sellingPriceOutput');
+        const netProfitOutput = document.getElementById('netProfitOutput');
+        const errorMessage = document.getElementById('errorMessage');
+        const userIdSpan = document.getElementById('user-id');
+        const productListDiv = document.getElementById('productList');
+        const productCountBadge = document.getElementById('productCount');
+        const noProductsMessage = document.getElementById('noProductsMessage');
+        const searchProductInput = document.getElementById('searchProduct');
+        const totalProfitValue = document.getElementById('totalProfitValue');
+        const productCostCard = document.getElementById('productCostCard');
+        const monthlyProfitSummaryDiv = document.getElementById('monthlyProfitSummary');
+        const sortBySelect = document.getElementById('sortBySelect'); // Sort select element
+        const statusFilterButtons = document.querySelectorAll('.btn-status-filter');
+
+        const toggleDarkModeButton = document.getElementById('toggleDarkMode');
+        const body = document.body;
+
+        const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
+        const enlargedImage = document.getElementById('enlargedImage');
+        
+        let editingProductId = null;
+        let currentStatusFilter = 'all'; // New state variable for current filter
+
+        const localStorageFormDataKey = 'vintageProfitCalculatorFormData';
+        const productNameHistoryKey = 'productNameHistory';
+
+        // Function to format number as currency (Thai Baht)
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('th-TH', {
+                style: 'currency',
+                currency: 'THB',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        // Function to calculate profit
+        function calculateProfit() {
+            errorMessage.style.display = 'none';
+            errorMessage.textContent = '';
+
+            const baseCostPrice = parseFloat(costPriceInput.value) || 0;
+            const shippingCost = parseFloat(parseFloat(shippingCostInput.value).toFixed(2)) || 0;
+            const actualSellingPrice = parseFloat(parseFloat(actualSellingPriceInput.value).toFixed(2)) || 0;
+
+            if (baseCostPrice < 0 || shippingCost < 0 || actualSellingPrice < 0) {
+                errorMessage.textContent = 'กรุณากรอกตัวเลขที่เป็นบวกเท่านั้น';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            const totalCost = baseCostPrice + shippingCost;
+            const netProfit = actualSellingPrice - totalCost;
+
+            totalCostOutput.textContent = formatCurrency(totalCost);
+            sellingPriceOutput.textContent = formatCurrency(actualSellingPrice);
+            netProfitOutput.textContent = formatCurrency(netProfit);
+        }
+
+        // Function to save current form data to localStorage (for persistence across reloads)
+        function saveFormData() {
+            const formData = {
+                productName: productNameInput.value,
+                costPrice: costPriceInput.value,
+                shippingCost: shippingCostInput.value,
+                actualSellingPrice: actualSellingPriceInput.value,
+                productStatus: productStatusSelect.value,
+                productSource: productSourceSelect.value,
+            };
+            localStorage.setItem(localStorageFormDataKey, JSON.stringify(formData));
+        }
+
+        // Function to load form data from localStorage
+        function loadFormData() {
+            const savedData = localStorage.getItem(localStorageFormDataKey);
+            if (savedData) {
+                const formData = JSON.parse(savedData);
+                productNameInput.value = formData.productName || '';
+                costPriceInput.value = formData.costPrice || '';
+                shippingCostInput.value = formData.shippingCost || '250';
+                actualSellingPriceInput.value = formData.actualSellingPrice || '';
+                productStatusSelect.value = formData.productStatus || 'in_stock';
+                productSourceSelect.value = formData.productSource || '';
+
+                calculateProfit();
+            } else {
+                productNameInput.value = '';
+                costPriceInput.value = '';
+                shippingCostInput.value = '250';
+                actualSellingPriceInput.value = '';
+                productStatusSelect.value = 'in_stock';
+                productSourceSelect.value = '';
+                calculateProfit();
+            }
+        }
+
+        // Function to reset the form
+        function resetForm() {
+            productNameInput.value = '';
+            costPriceInput.value = '';
+            shippingCostInput.value = '250';
+            actualSellingPriceInput.value = '';
+            productImageInput.value = '';
+            imagePreviewDiv.style.display = 'none';
+            imagePreviewImg.src = '#';
+            productStatusSelect.value = 'in_stock';
+            productSourceSelect.value = '';
+
+            totalCostOutput.textContent = formatCurrency(0);
+            sellingPriceOutput.textContent = formatCurrency(0);
+            netProfitOutput.textContent = formatCurrency(0);
+            errorMessage.style.display = 'none';
+            errorMessage.textContent = '';
+            
+            editingProductId = null;
+            localStorage.removeItem(localStorageFormDataKey);
+        }
+        
+        // Function to save product name to datalist history in Local Storage
+        function saveProductNameToHistory(name) {
+            const history = JSON.parse(localStorage.getItem(productNameHistoryKey)) || [];
+            if (!history.includes(name)) {
+                history.push(name);
+                localStorage.setItem(productNameHistoryKey, JSON.stringify(history));
+                loadProductNameHistory();
+            }
+        }
+
+        // Function to load datalist history from Local Storage
+        function loadProductNameHistory() {
+            const history = JSON.parse(localStorage.getItem(productNameHistoryKey)) || [];
+            productNameDatalist.innerHTML = '';
+            history.forEach(name => {
+                const option = document.createElement('option');
+                option.value = name;
+                productNameDatalist.appendChild(option);
+            });
+        }
+
+        // Function to save or update product to Firestore
+        async function saveProduct() {
+            if (!db) {
+                errorMessage.textContent = 'ไม่สามารถเชื่อมต่อกับฐานข้อมูลได้ กรุณาลองใหม่';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            const productName = productNameInput.value.trim();
+            const baseCostPrice = parseFloat(costPriceInput.value) || 0;
+            const shippingCost = parseFloat(shippingCostInput.value) || 0;
+            const actualSellingPrice = parseFloat(actualSellingPriceInput.value) || 0;
+            const productStatus = productStatusSelect.value;
+            const productSource = productSourceSelect.value;
+
+            const totalCost = baseCostPrice + shippingCost;
+            const netProfit = actualSellingPrice - totalCost;
+
+            if (!productName) {
+                errorMessage.textContent = 'กรุณาตั้งชื่อสินค้าก่อนบันทึก';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            if (totalCost === 0 && actualSellingPrice === 0 && !editingProductId) {
+                errorMessage.textContent = 'กรุณากรอกต้นทุนหรือราคาขายจริงอย่างน้อยหนึ่งอย่าง';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            // Save the product name to history
+            saveProductNameToHistory(productName);
+
+            let imageUrl = imagePreviewImg.src.startsWith('data:image') ? imagePreviewImg.src : '';
+
+            // Handle new image upload
+            if (productImageInput.files.length > 0) {
+                const file = productImageInput.files[0];
+                const storageRef = ref(storage, `images/${userId}/${Date.now()}-${file.name}`);
+                try {
+                    await uploadBytes(storageRef, file);
+                    imageUrl = await getDownloadURL(storageRef);
+                } catch (error) {
+                    console.error("Error uploading image:", error);
+                    errorMessage.textContent = 'เกิดข้อผิดพลาดในการอัปโหลดรูปภาพ';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+            }
+
+            const productData = {
+                name: productName,
+                baseCostPrice: baseCostPrice,
+                shippingCost: shippingCost,
+                actualSellingPrice: actualSellingPrice,
+                totalCost: totalCost,
+                netProfit: netProfit,
+                productStatus: productStatus,
+                productSource: productSource,
+                image: imageUrl,
+                updatedAt: new Date(),
+            };
+
+            if (editingProductId) {
+                // Update existing product
+                const productRef = doc(db, userShirtsCollection.path, editingProductId);
+                await updateDoc(productRef, productData);
+                errorMessage.textContent = 'อัปเดตข้อมูลสำเร็จ!';
+                errorMessage.style.display = 'block';
+            } else {
+                // Add new product
+                await addDoc(userShirtsCollection, {
+                    ...productData,
+                    createdAt: new Date(),
+                });
+                errorMessage.textContent = 'บันทึกข้อมูลสำเร็จ!';
+                errorMessage.style.display = 'block';
+            }
+            
+            resetForm();
+        }
+
+        // Function to load and display products from Firestore
+        function loadProducts(searchTerm = '', sortOrder = 'date-desc', statusFilter = 'all') {
+            if (!db || !userId) return; // Wait for Firebase to initialize
+            
+            // onSnapshot will handle all filtering and sorting
+            const productsQuery = collection(db, `artifacts/${appId}/users/${userId}/products`);
+
+            onSnapshot(productsQuery, (querySnapshot) => {
+                const allProducts = [];
+                querySnapshot.forEach((doc) => {
+                    allProducts.push({ id: doc.id, ...doc.data() });
+                });
+
+                // Client-side filtering and sorting
+                const filteredProducts = allProducts.filter(product => {
+                    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
+                    const matchesStatus = (statusFilter === 'all' || product.productStatus === statusFilter);
+                    return matchesSearch && matchesStatus;
+                });
+
+                filteredProducts.sort((a, b) => {
+                    const dateA = a.createdAt ? a.createdAt.toDate() : new Date();
+                    const dateB = b.createdAt ? b.createdAt.toDate() : new Date();
+                    
+                    switch (sortOrder) {
+                        case 'date-asc':
+                            return dateA - dateB;
+                        case 'date-desc':
+                            return dateB - dateA;
+                        case 'profit-asc':
+                            return a.netProfit - b.netProfit;
+                        case 'profit-desc':
+                            return b.netProfit - a.netProfit;
+                        case 'price-asc':
+                            return a.actualSellingPrice - b.actualSellingPrice;
+                        case 'price-desc':
+                            return b.actualSellingPrice - a.actualSellingPrice;
+                        default:
+                            return dateB - dateA;
+                    }
+                });
+
+                productListDiv.innerHTML = '';
+                if (filteredProducts.length === 0) {
+                    noProductsMessage.style.display = 'block';
+                } else {
+                    noProductsMessage.style.display = 'none';
+                    filteredProducts.forEach(product => {
+                        const productItem = document.createElement('div');
+                        productItem.classList.add('product-list-item');
+
+                        const imageHtml = product.image ? `<img src="${product.image}" alt="${product.name}" class="product-image-thumb" onclick="openImageModal('${product.image}')">` : '';
+                        const profitClass = product.netProfit >= 0 ? 'product-profit' : 'product-loss';
+                        const sellingPriceDisplay = product.productStatus === 'sold' ? formatCurrency(product.actualSellingPrice) : 'ยังไม่ขาย';
+
+                        const statusLabels = {
+                            in_stock: 'อยู่ในคลัง',
+                            shipping: 'กำลังจัดส่ง',
+                            sold: 'ขายแล้ว'
+                        };
+                        const statusBadgeClass = {
+                            in_stock: 'badge bg-secondary',
+                            shipping: 'badge bg-warning text-dark',
+                            sold: 'badge bg-success'
+                        };
+
+                        const productDate = product.createdAt ? new Date(product.createdAt.toDate()).toLocaleDateString('th-TH') : 'ไม่มีวันที่';
+                        
+                        productItem.innerHTML = `
+                            <div class="product-info">
+                                ${imageHtml}
+                                <div>
+                                    <span class="product-name">${product.name}</span>
+                                    <span class="badge ${statusBadgeClass[product.productStatus]}">${statusLabels[product.productStatus]}</span>
+                                    <div class="text-muted small">
+                                        <i class="fas fa-calendar"></i> ${productDate}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-details text-end d-flex align-items-center flex-wrap justify-content-end">
+                                <div class="me-3">
+                                    <span class="d-block text-muted small">ต้นทุน</span>
+                                    <span class="cost-value">${formatCurrency(product.totalCost)}</span>
+                                </div>
+                                <div class="me-3">
+                                    <span class="d-block text-muted small">ราคาขาย</span>
+                                    <span class="price-value">${sellingPriceDisplay}</span>
+                                </div>
+                                <div class="me-3">
+                                    <span class="d-block text-muted small">กำไร</span>
+                                    <span class="${profitClass}">${formatCurrency(product.netProfit)}</span>
+                                </div>
+                                <div class="btn-group-sm">
+                                    <button class="btn btn-outline-info btn-edit" data-id="${product.id}">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-outline-danger btn-delete" data-id="${product.id}">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                        productListDiv.appendChild(productItem);
+                    });
+                }
+                
+                productCountBadge.textContent = filteredProducts.length;
+                updateOverallProfit(allProducts);
+                updateMonthlyProfitSummary(allProducts);
+            });
+        }
+
+        // Function to update overall profit
+        function updateOverallProfit(allProducts) {
+            const overallProfit = allProducts.reduce((sum, product) => sum + product.netProfit, 0);
+            totalProfitValue.textContent = formatCurrency(overallProfit);
+        }
+
+        // Function to update monthly profit summary
+        function updateMonthlyProfitSummary(allProducts) {
+            const monthlyProfits = {};
+            const formatter = new Intl.DateTimeFormat('th-TH', { month: 'long', year: 'numeric' });
+
+            allProducts.forEach(product => {
+                if (product.productStatus === 'sold' && product.createdAt) {
+                    const date = product.createdAt.toDate();
+                    const monthYear = formatter.format(date);
+                    if (!monthlyProfits[monthYear]) {
+                        monthlyProfits[monthYear] = { profit: 0, count: 0 };
+                    }
+                    monthlyProfits[monthYear].profit += product.netProfit;
+                    monthlyProfits[monthYear].count++;
+                }
+            });
+
+            monthlyProfitSummaryDiv.innerHTML = '';
+            const months = Object.keys(monthlyProfits);
+            
+            if (months.length === 0) {
+                monthlyProfitSummaryDiv.innerHTML = '<p class="text-muted text-center">ยังไม่มีกำไรบันทึกในเดือนใดๆ</p>';
+            } else {
+                 // Sort months by year then month
+                 const sortedMonths = months.sort((a, b) => {
+                     const dateA = new Date(a);
+                     const dateB = new Date(b);
+                     return dateB - dateA;
+                 });
+                 
+                sortedMonths.forEach(month => {
+                    const data = monthlyProfits[month];
+                    const profitClass = data.profit >= 0 ? 'text-success' : 'text-danger';
+                    const monthlySummaryItem = document.createElement('div');
+                    monthlySummaryItem.classList.add('p-3', 'rounded', 'monthly-summary-item', 'd-flex', 'justify-content-between', 'align-items-center');
+                    monthlySummaryItem.innerHTML = `
+                        <p class="mb-0"><strong>เดือน ${month}</strong> (${data.count} รายการ)</p>
+                        <p class="mb-0 ${profitClass}"><strong>${formatCurrency(data.profit)}</strong></p>
+                    `;
+                    monthlyProfitSummaryDiv.appendChild(monthlySummaryItem);
+                });
+            }
+        }
+        
+        // Function to edit a product
+        async function editProduct(id) {
+            // ดึงข้อมูลสินค้าจาก Firestore แทน Local Storage
+            const productRef = doc(db, userShirtsCollection.path, id);
+            const productSnap = await getDoc(productRef); // ใช้ getDoc เพื่อดึงข้อมูลหนึ่งรายการ
+
+            if (productSnap.exists()) {
+                const productToEdit = { id: productSnap.id, ...productSnap.data() };
+                
+                productNameInput.value = productToEdit.name;
+                costPriceInput.value = productToEdit.baseCostPrice;
+                shippingCostInput.value = productToEdit.shippingCost;
+                actualSellingPriceInput.value = productToEdit.actualSellingPrice;
+                productStatusSelect.value = productToEdit.productStatus;
+                productSourceSelect.value = productToEdit.productSource;
+                
+                if (productToEdit.image) {
+                    imagePreviewImg.src = productToEdit.image;
+                    imagePreviewDiv.style.display = 'block';
+                } else {
+                    imagePreviewDiv.style.display = 'none';
+                    imagePreviewImg.src = '#';
+                }
+                productImageInput.value = '';
+                
+                calculateProfit();
+                
+                editingProductId = id;
+            } else {
+                errorMessage.textContent = 'ไม่พบสินค้าที่จะแก้ไข';
+                errorMessage.style.display = 'block';
+            }
+        }
+        
+        // Function to delete a product
+        async function deleteProduct(id) {
+            try {
+                await deleteDoc(doc(db, userShirtsCollection.path, id));
+            } catch (error) {
+                console.error("Error deleting document: ", error);
+            }
+        }
+
+        // Function to open the full-size image modal
+        function openImageModal(imageSrc) {
+            enlargedImage.src = imageSrc;
+            imageModal.show();
+        }
+
+        // Event listeners
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // Initialize Firebase
+                if (Object.keys(firebaseConfig).length === 0) {
+                    throw new Error("Firebase config not available.");
+                }
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                storage = getStorage(app);
+                
+                // Sign in anonymously
+                // If __initial_auth_token is provided, use it. Otherwise, sign in anonymously.
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                userId = auth.currentUser.uid;
+                userIdSpan.textContent = userId;
+                
+                // Set userShirtsCollection path after auth
+                userShirtsCollection = collection(db, `artifacts/${appId}/users/${userId}/products`);
+                
+                loadFormData();
+                loadProducts(); // Initial load of products
+                loadProductNameHistory();
+            } catch (error) {
+                console.error("Failed to initialize app:", error);
+                // Handle error gracefully, e.g., show an error message on the UI
+                errorMessage.textContent = 'เกิดข้อผิดพลาดในการเริ่มต้นแอปพลิเคชัน: ' + error.message;
+                errorMessage.style.display = 'block';
+            }
+        });
+
+        // Live calculation and form data save (still using local storage for form persistence)
+        costPriceInput.addEventListener('input', calculateProfit);
+        shippingCostInput.addEventListener('input', calculateProfit);
+        actualSellingPriceInput.addEventListener('input', calculateProfit);
+        
+        costPriceInput.addEventListener('input', saveFormData);
+        shippingCostInput.addEventListener('input', saveFormData);
+        actualSellingPriceInput.addEventListener('input', saveFormData);
+        productNameInput.addEventListener('input', saveFormData);
+        productStatusSelect.addEventListener('change', saveFormData);
+        productSourceSelect.addEventListener('change', saveFormData);
+
+        // Image preview listener
+        productImageInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    imagePreviewImg.src = e.target.result;
+                    imagePreviewDiv.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                imagePreviewDiv.style.display = 'none';
+                imagePreviewImg.src = '#';
+            }
+        });
+
+        // Delegation for edit and delete buttons on product list
+        productListDiv.addEventListener('click', (event) => {
+            const target = event.target;
+            const editButton = target.closest('.btn-edit');
+            const deleteButton = target.closest('.btn-delete');
+            
+            if (editButton) {
+                const productId = editButton.dataset.id;
+                editProduct(productId);
+            }
+            if (deleteButton) {
+                const productId = deleteButton.dataset.id;
+                deleteProduct(productId);
+            }
+        });
+
+        // Search and sort event listeners
+        searchProductInput.addEventListener('input', () => {
+            loadProducts(searchProductInput.value, sortBySelect.value, currentStatusFilter);
+        });
+        
+        sortBySelect.addEventListener('change', () => {
+            loadProducts(searchProductInput.value, sortBySelect.value, currentStatusFilter);
+        });
+
+        // Status filter listeners
+        statusFilterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                statusFilterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                currentStatusFilter = button.dataset.statusFilter;
+                loadProducts(searchProductInput.value, sortBySelect.value, currentStatusFilter);
+            });
+        });
+
+        // Dark mode toggle
+        toggleDarkModeButton.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                toggleDarkModeButton.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                toggleDarkModeButton.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+
+        // Load dark mode preference from localStorage
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            toggleDarkModeButton.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+    transition: background-color 0.3s, color 0.3s;
+}
+body.dark-mode {
+    background-color: #212529;
+    color: #f8f9fa;
+}
+.container {
+    max-width: 900px;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+}
+.card {
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s, color 0.3s;
+}
+body.dark-mode .card {
+    background-color: #343a40;
+    color: #f8f9fa;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+.form-label {
+    font-weight: 600;
+}
+.input-group-text {
+    background-color: #e9ecef;
+    border-radius: 0.375rem 0 0 0.375rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+body.dark-mode .input-group-text {
+    background-color: #495057;
+    color: #f8f9fa;
+    border-color: #6c757d;
+}
+.form-control, .form-select {
+    border-radius: 0 0.375rem 0.375rem 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+body.dark-mode .form-control, body.dark-mode .form-select {
+    background-color: #6c757d;
+    color: #f8f9fa;
+    border-color: #495057;
+}
+body.dark-mode .form-control::placeholder, body.dark-mode .form-select::placeholder {
+    color: #ced4da;
+}
+.btn-primary {
+    background-color: #6f42c1; /* Vintage purple */
+    border-color: #6f42c1;
+    border-radius: 8px;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.btn-primary:hover {
+    background-color: #59369f;
+    border-color: #59369f;
+    transform: translateY(-2px);
+}
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    border-radius: 8px;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #5a6268;
+    transform: translateY(-2px);
+}
+.btn-info {
+    background-color: #17a2b8; /* For save button */
+    border-color: #17a2b8;
+    border-radius: 8px;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.btn-info:hover {
+    background-color: #138496;
+    border-color: #138496;
+    transform: translateY(-2px);
+}
+.result-box {
+    background-color: #e0f7fa; /* Light blue for results */
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s, color 0.3s;
+}
+body.dark-mode .result-box {
+    background-color: #004d40; /* Dark teal for results in dark mode */
+    color: #e0f7fa;
+}
+.result-box strong {
+    font-size: 1.35rem; /* Larger font for all strong numbers in result box */
+}
+#toggleDarkMode {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #6c757d;
+    transition: color 0.3s;
+}
+#toggleDarkMode:hover {
+    color: #495057;
+}
+body.dark-mode #toggleDarkMode {
+    color: #ced4da;
+}
+body.dark-mode #toggleDarkMode:hover {
+    color: #f8f9fa;
+}
+.product-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s, color 0.3s;
+}
+body.dark-mode .product-list-item {
+    background-color: #495057;
+    color: #f8f9fa;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.product-list-item .product-info {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+.product-list-item .product-image-thumb {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 10px;
+    border: 1px solid #ddd;
+    cursor: pointer; /* Indicate clickable image */
+}
+.product-list-item .product-name {
+    font-weight: bold;
+}
+.product-list-item .product-profit {
+    color: #28a745; /* Green for profit */
+    margin-left: 1rem;
+    font-weight: bold;
+}
+.product-list-item .product-loss {
+    color: #dc3545; /* Red for loss */
+    margin-left: 1rem;
+    font-weight: bold;
+}
+body.dark-mode .product-list-item .product-profit {
+    color: #90ee90;
+}
+body.dark-mode .product-list-item .product-loss {
+    color: #fd7e14;
+}
+.btn-delete {
+    background: none;
+    border: none;
+    color: #dc3545;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.btn-delete:hover {
+    color: #c82333;
+}
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.header-section h2 {
+    margin-bottom: 0;
+    color: #6f42c1; /* Vintage purple */
+}
+body.dark-mode .header-section h2 {
+    color: #bd90fa; /* Lighter vintage purple in dark mode */
+}
+.badge-info {
+    background-color: #17a2b8;
+    color: #fff;
+    border-radius: 5px;
+    padding: 0.4em 0.7em;
+    font-size: 0.85em;
+}
+.text-warning {
+    color: #ffc107 !important; /* Override default Bootstrap yellow for warnings */
+}
+.text-danger {
+    color: #dc3545 !important; /* Override default Bootstrap red for errors */
+}
+.product-list-item .cost-value,
+.product-list-item .price-value {
+    font-size: 1.1rem; /* Slightly larger in list items */
+    font-weight: bold;
+}
+.product-list-item .cost-value {
+    color: #495057; /* Darker color for cost */
+}
+body.dark-mode .product-list-item .cost-value {
+    color: #ced4da;
+}
+.product-list-item .price-value {
+    color: #28a745; /* Green for selling price in list */
+}
+body.dark-mode .product-list-item .price-value {
+    color: #90ee90;
+}
+#totalOverallProfit {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #6f42c1; /* Vintage purple for total profit */
+    margin-top: 1rem;
+    text-align: right;
+    border-top: 1px solid #eee;
+    padding-top: 0.75rem;
+}
+body.dark-mode #totalOverallProfit {
+    color: #bd90fa;
+    border-top-color: #495057;
+}
+.monthly-summary-item {
+    background-color: #f1f8e9; /* Light green for monthly summary */
+    border: 1px solid #c8e6c9;
+    margin-top: 0.75rem;
+    font-size: 1.1rem;
+}
+body.dark-mode .monthly-summary-item {
+    background-color: #1b5e20; /* Dark green for monthly summary in dark mode */
+    border-color: #388e3c;
+    color: #e8f5e9;
+}
+
+/* Styles for the image modal */
+#imageModal .modal-content {
+    background-color: transparent;
+    border: none;
+}
+#imageModal .modal-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#imageModal .modal-body img {
+    max-width: 95%;
+    max-height: 95vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+#imageModal .btn-close {
+    filter: invert(1); /* Make close button visible on dark images */
+    font-size: 1.5rem;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+#imageModal .btn-close:hover {
+    opacity: 1;
+}
+
+/* Status filter buttons */
+.btn-status-filter {
+    flex-grow: 1;
+    margin-right: 0.5rem;
+    border-radius: 8px;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.btn-status-filter.active {
+    background-color: #6f42c1;
+    border-color: #6f42c1;
+    color: white;
+    font-weight: bold;
+}
+.btn-status-filter:last-child {
+    margin-right: 0;
+}
